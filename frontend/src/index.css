@@ -72,17 +72,6 @@ body {
   font-style: normal;
 }
 
-.send-btn {
-  transition: background-color 0.15s ease;
-}
-.send-btn:hover {
-  background-color: #b8c4ff !important;
-}
-.send-btn:hover .send-icon {
-  fill: #00288e !important;
-}
-
-
 
 
 .bg-gradient {

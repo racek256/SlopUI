@@ -2,6 +2,7 @@ import { useState, useRef } from 'react'
 import Discord from '../Assets/discord.svg?react'
 import Logo from '../Assets/logo.svg?react'
 import Cookies from 'js-cookie'
+import Terms from './Terms'
 
 
 export default function Login({ finishLogin }) {
@@ -10,6 +11,8 @@ export default function Login({ finishLogin }) {
 	const discord_redirect_uri = import.meta.env.DISCORD_REDIRECT_URI;
 	const [signup, switchsignup] = useState(false)
 	const [error, setError] = useState(null)
+	const [agreed, setAgreed] = useState(false)
+	const [showTerms, setShowTerms] = useState(false)
 	const username = useRef()
 	const password = useRef()
 
@@ -43,12 +46,22 @@ export default function Login({ finishLogin }) {
 					<input ref={username} className="border-[#c1c1c1] border rounded-lg p-2 w-full h-12 mt-4" placeholder='enter username' />
 					<input ref={password} className="border-[#c1c1c1] border rounded-lg p-2 w-full h-12 mt-2" placeholder='enter password' type="password" />
 					{error && <p className="self-start py-1 text-red-500 text-bold">{error}</p>}
+					{signup && (
+						<label className="flex items-start gap-2 mt-2 text-sm cursor-pointer select-none">
+							<input type="checkbox" checked={agreed} onChange={e => setAgreed(e.target.checked)} className="mt-1 size-4 accent-[#00288e]" />
+							<span>I agree to the <span className="underline" onClick={e => { e.preventDefault(); setShowTerms(true) }}>Terms of Service</span> — use at my own risk</span>
+						</label>
+					)}
 					<button className="bg-[#00288e] hover:bg-[#10389e] transition-all cursor-pointer w-full text-white py-2 px-4 rounded-lg mt-2 h-10"
 						onClick={async () => {
 							setError(null)
 							const uname = username.current.value
 							const pwd = password.current.value
 							if (signup) {
+								if (!agreed) {
+									setError("please accept the Terms of Service to continue")
+									return
+								}
 								if (pwd.length < 8) {
 									setError("password must be at least 8 characters")
 									return
@@ -86,8 +99,12 @@ export default function Login({ finishLogin }) {
 						setError(result.error)
 					}
 				}}>Skip Login (Demo)</button>}
+				<p className="mt-3 text-xs text-center opacity-60">
+					AI can be wrong — use at your own risk. <span className="underline cursor-pointer" onClick={() => setShowTerms(true)}>Terms</span>
+				</p>
 			</div>
 
+			{showTerms && <Terms onClose={() => setShowTerms(false)} />}
 
 		</div>
 	)

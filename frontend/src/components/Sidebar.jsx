@@ -4,17 +4,13 @@ import Unpin from '../Assets/unpin.svg?react'
 import Search from '../Assets/search.svg?react'
 import Menu from '../Assets/menu.svg?react'
 import Logo from '../Assets/logo.svg?react'
+import Profile from './Profile.jsx'
 import { useState, useEffect, useRef } from 'react'
 
-export default function Sidebar({ search, chats, loadChat, newChat, loadChats }) {
+export default function Sidebar({ search, chats, loadChat, newChat, loadChats, username, toggleProfile }) {
 	const [expanded, setExpanded] = useState(false)
 	console.log(chats)
 	const ref = useRef()
-
-
-
-
-
 
 	async function pinChat(chat_id) {
 		await fetch("/api/chat/pin", {
@@ -44,6 +40,7 @@ export default function Sidebar({ search, chats, loadChat, newChat, loadChats })
 			<div className='absolute cursor-pointer z-110 sm:hidden p-2' onClick={() => {
 				setExpanded(!expanded)
 			}}>
+
 				<Menu  className="shrink-0 fill-text size-8 cursor-pointer"
 				/>
 			</div>
@@ -90,6 +87,7 @@ export default function Sidebar({ search, chats, loadChat, newChat, loadChats })
 									</div>
 						))}
 					</section>
+						<Profile username={username} toggleProfile={toggleProfile}/>
 				</section>
 			</div>
 		</>

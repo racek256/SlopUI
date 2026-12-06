@@ -4,10 +4,12 @@ import Message from "./Message"
 import { useEffect } from "react"
 import { useRef, useLayoutEffect } from "react";
 import Failed from "./Failed";
+import Terms from "./Terms";
 
 
 export default function Chat({ expanded, setExpanded, chat_id, setChatID }) {
 	const [active, setActive] = useState(false)
+	const [showTerms, setShowTerms] = useState(false)
 	const [history, updateHistory] = useState([])
 	const [model, setModel] = useState({ name: "loading...", id: "" })
 	const [models, setModels] = useState([])
@@ -428,7 +430,11 @@ export default function Chat({ expanded, setExpanded, chat_id, setChatID }) {
 
 				</div>
 			</div>
-			<TextThing expanded={expanded} active={active} sendMessage={sendMessage} interrupt={interrupt} model={model} setModel={setModel} models={models} />
+				<TextThing expanded={expanded} active={active} sendMessage={sendMessage} interrupt={interrupt} model={model} setModel={setModel} models={models} />
+			<p className="text-[11px] opacity-50 pb-2 -mt-2 text-center text-text select-none">
+				AI can make mistakes — use at your own risk. <span className="underline cursor-pointer" onClick={() => setShowTerms(true)}>Terms</span>
+			</p>
+			{showTerms && <Terms onClose={() => setShowTerms(false)} />}
 		</div>
 	)
 }

@@ -49,9 +49,17 @@ def LoginUser(conn, username, password):
 def VerifyToken(token):
     decoded = jwt.decode(token, os.environ["SECRET"], algorithms="HS256")
     return decoded["user_id"]
+def GetUsername(conn, id):
+    cursor = conn.cursor()
+    username =  cursor.execute("select * from users where id = ?", (id,)).fetchone()
+    if username: 
+        return username["username"]
+    else: 
+        return None
 
 def genToken(username, user_id):
         return jwt.encode({"username": username, "user_id":user_id}, os.environ["SECRET"], algorithm="HS256")
 
 
     
+

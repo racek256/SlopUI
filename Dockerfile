@@ -25,3 +25,6 @@ COPY backend/ ./
 COPY --from=frontend /app/dist ./static
 EXPOSE 8000
 CMD ["python3", "main.py"]
+
+
+

@@ -6,7 +6,7 @@ import os
 from urllib.parse import urlencode
 from fastapi import FastAPI, Depends, Request, HTTPException, Cookie, APIRouter
 from pydantic import BaseModel
-from auth.user import CreateUser, LoginUser, VerifyToken, Error
+from auth.user import CreateUser, LoginUser, VerifyToken, Error, GetUsername
 from DB.connection import get_conn
 import logging
 
@@ -89,9 +89,9 @@ def LoginUserEndpoint(data:UserData, conn = Depends(get_conn)):
 
 
 @router.post("/verify")
-def VerifySession(data:Token):
+def VerifySession(data:Token, conn=Depends(get_conn)):
     try:
-        username = VerifyToken(data.token)
+        username = GetUsername(conn, VerifyToken(data.token))
         return JSONResponse(content={"username":username}, status_code=200)
     except Error as e: 
         if e.error_type == "auth_failure":

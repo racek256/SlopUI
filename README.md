@@ -80,3 +80,7 @@ The search pipeline for memory is really similar to the websearch pipeline:
 
 Created for Stardance Hackclub
 
+## Legal
+
+Use at your own risk — AI output can be wrong and is not professional advice. See [TERMS.md](TERMS.md).
+

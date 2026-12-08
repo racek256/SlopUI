@@ -35,6 +35,8 @@ function App() {
 		console.log("Adding conv url")
 		if (chat_id) {
 			history.pushState({ page: "home" }, "", `/?conv_id=${chat_id}`);
+		}else{
+			history.pushState({ page: "home" }, "", `/`);
 		}
 		loadChats()
 

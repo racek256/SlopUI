@@ -49,7 +49,7 @@ export default function Login({ finishLogin }) {
 					{signup && (
 						<label className="flex items-start gap-2 mt-2 text-sm cursor-pointer select-none">
 							<input type="checkbox" checked={agreed} onChange={e => setAgreed(e.target.checked)} className="mt-1 size-4 accent-[#00288e]" />
-							<span>I agree to the <span className="underline" onClick={e => { e.preventDefault(); setShowTerms(true) }}>Terms of Service</span> — use at my own risk</span>
+							<span>I agree to the <span className="underline" onClick={e => { e.preventDefault(); setShowTerms(true) }}>Terms of Service</span> - use at my own risk</span>
 						</label>
 					)}
 					<button className="bg-[#00288e] hover:bg-[#10389e] transition-all cursor-pointer w-full text-white py-2 px-4 rounded-lg mt-2 h-10"
@@ -100,7 +100,7 @@ export default function Login({ finishLogin }) {
 					}
 				}}>Skip Login (Demo)</button>}
 				<p className="mt-3 text-xs text-center opacity-60">
-					AI can be wrong — use at your own risk. <span className="underline cursor-pointer" onClick={() => setShowTerms(true)}>Terms</span>
+					AI can be wrong - use at your own risk. <span className="underline cursor-pointer" onClick={() => setShowTerms(true)}>Terms</span>
 				</p>
 			</div>
 
@@ -128,7 +128,7 @@ async function readErrorMessage(res, fallback) {
 }
 
 async function login(username, password) {
-	const fallback = "could not sign in — check username and password"
+	const fallback = "could not sign in - check username and password"
 	try {
 		const res = await fetch(`/api/auth/login`, {
 			method: "POST",
@@ -153,7 +153,7 @@ async function login(username, password) {
 	}
 }
 async function register(username, password) {
-	const fallback = "could not create account — please try again"
+	const fallback = "could not create account - please try again"
 	try {
 		const res = await fetch(`/api/auth/register`, {
 			method: "POST",

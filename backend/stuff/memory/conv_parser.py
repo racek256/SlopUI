@@ -124,7 +124,7 @@ def parser(model, history):
     api_base = conf.get("base_url")
 
     # top-level json_schema is the shape llama.cpp's OpenAI endpoint actually honors.
-    # (nested json_schema under response_format is buggy on older builds — see #11988)
+    # (nested json_schema under response_format is buggy on older builds - see #11988)
     common = {
         "model": model,
         "messages": messages,

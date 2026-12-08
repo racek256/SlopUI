@@ -45,7 +45,7 @@ export default function NewReasoning({ message }) {
   // "response" is a marker the stream appends the moment the model starts
   // writing the answer; it is not a step. Everything before the newest marker
   // belongs to an older round (already answered), so only the steps after it
-  // are still live — and with the marker itself at the tail nothing is live,
+  // are still live - and with the marker itself at the tail nothing is live,
   // which is what makes the reasoning UI animate away on response writing.
   const marker = (chain ?? []).findLastIndex((e) => e?.type === "response")
   const steps = (chain ?? []).slice(marker + 1).filter((e) => e?.type !== "response")

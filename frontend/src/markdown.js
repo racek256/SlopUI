@@ -81,10 +81,10 @@ const TEX_SIGNAL = /(\\[a-zA-Z]+|[\^_{}])/
 // Lowercase words only: single letters and `AB`-style products are math, `to` and
 // `per` are not.
 const PROSE_WORD = /[a-z]{2,}/
-const PROSE_JUNK = /[`*#~→–—·]|\]\(|->|<\/?[a-z]/
+const PROSE_JUNK = /[`*#~→·-]|\]\(|->|<\/?[a-z]/
 // A formula does not end on a dangling binary operator; a swallowed price does
 // ("$0.03 / $0.15" leaves the span "0.03 / ").
-const DANGLING_TAIL = /[/+*,:(–—-]\s*$/
+const DANGLING_TAIL = /[/+*,:(-]\s*$/
 
 function looksLikeProse(value) {
 	if (TEX_SIGNAL.test(value)) return false

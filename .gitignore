@@ -185,7 +185,7 @@ ENV/
 *.config.yml
 *.config.yaml
 
-# Android signing – NEVER commit
+# Android signing - NEVER commit
 *.keystore
 *.jks
 .keystore-password

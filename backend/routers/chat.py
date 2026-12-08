@@ -68,7 +68,15 @@ async def get_stream(data: StreamData, user_id = Depends(authenticate)):
     async def generate():
         async for item in event_stream(gen):
             yield item
-    return StreamingResponse(generate(),media_type="application/x-ndjson")
+    return StreamingResponse(
+        generate(),
+        media_type="application/x-ndjson",
+        headers={
+            "Cache-Control": "no-cache, no-transform",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )
 
 
 

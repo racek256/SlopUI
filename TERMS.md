@@ -1,4 +1,4 @@
-# SlopUI — Terms of Service
+# SlopUI - Terms of Service
 
 **Effective date:** December 6, 2026
 
@@ -12,10 +12,10 @@ SlopUI ("the Service") is a self-hostable, open-source AI assistant run as a pub
 - It is an **experimental / beta project** under active development. It may break, lose data, change, or shut down at any time without notice.
 - Self-hosting SlopUI yourself is subject to the same "as is" terms and the project's open-source license.
 
-## 2. AI disclaimer — use at your own risk
+## 2. AI disclaimer - use at your own risk
 
 - AI-generated responses **can be wrong, incomplete, biased, or hallucinated**. Do not treat them as fact.
-- Nothing on the Service is professional advice — not medical, legal, financial, safety, or any other professional advice. Always verify important information with a qualified professional or primary source.
+- Nothing on the Service is professional advice - not medical, legal, financial, safety, or any other professional advice. Always verify important information with a qualified professional or primary source.
 - **You are solely responsible** for how you use, interpret, share, or act on AI output. You use the Service **at your own risk**.
 
 ## 3. Your responsibilities
@@ -27,7 +27,7 @@ You agree:
 - You will not rely on the Service for safety-critical, medical, legal, or high-stakes decisions.
 - You are responsible for keeping your credentials safe. Activity under your account is your responsibility.
 
-We may suspend or delete accounts that abuse the Service, threaten its operation, or violate these Terms — at our sole discretion, without notice.
+We may suspend or delete accounts that abuse the Service, threaten its operation, or violate these Terms - at our sole discretion, without notice.
 
 ## 4. Accounts, data & privacy
 
@@ -45,7 +45,7 @@ We may suspend or delete accounts that abuse the Service, threaten its operation
 
 To the maximum extent permitted by law:
 
-- The operators, contributors, and hosts of SlopUI are **not liable** for any direct, indirect, incidental, special, consequential, or exemplary damages — including lost data, lost profits, or harm from reliance on AI output — arising from your use of (or inability to use) the Service, even if advised of the possibility.
+- The operators, contributors, and hosts of SlopUI are **not liable** for any direct, indirect, incidental, special, consequential, or exemplary damages - including lost data, lost profits, or harm from reliance on AI output - arising from your use of (or inability to use) the Service, even if advised of the possibility.
 - Your **sole remedy** for dissatisfaction is to stop using the Service.
 - If a court finds any liability despite the above, total liability is limited to the amount you paid for the Service (i.e. **€0 / $0** for the free public demo).
 

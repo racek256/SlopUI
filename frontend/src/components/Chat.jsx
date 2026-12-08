@@ -16,6 +16,7 @@ export default function Chat({ expanded, setExpanded, chat_id, setChatID }) {
 
 	const chat = useRef()
 	const prevHistoryLen = useRef(0)
+	const streamAbort = useRef(null)
 
 	const [failed, setFailed] = useState(false)
 
@@ -151,10 +152,29 @@ export default function Chat({ expanded, setExpanded, chat_id, setChatID }) {
 
 
 
-	// AI request
+	// AI request - resilient streaming with abort + reconnect-safe cleanup
 	async function generate(activeChatID) {
+		// Abort any previous stream for this view (prevents double-append on
+		// double-send / regen-while-streaming).
+		try { streamAbort.current?.abort() } catch { /* noop */ }
+		const controller = new AbortController()
+		streamAbort.current = controller
 
 		function onObject(content) {
+			if (content == null || typeof content !== 'object') return
+			// Backend error / timeout frames were previously dropped, leaving
+			// the spinner stuck forever. Surface them as failure.
+			if (content.error || content.type === 'StreamTimeout') {
+				console.error('stream error frame:', content)
+				setFailed(true)
+				setActive(false)
+				return
+			}
+			if (content.status === 'done' || content.status === 'failed') {
+				if (content.status === 'failed') setFailed(true)
+				setActive(false)
+				return
+			}
 			console.log(content)
 			if (content.chat_id) {
 				console.log("response finish received")
@@ -172,19 +192,20 @@ export default function Chat({ expanded, setExpanded, chat_id, setChatID }) {
 					}
 					// Add response to reasoning chain
 					const lastMsg = updated[updated.length - 1]
-					const chain = lastMsg.reason_chain
+					const chain = lastMsg.reason_chain ?? []
 					const lastEl = chain[chain.length - 1]
+					const reasoningDelta = content.reasoning_content ?? ""
 
 					let newChain
 					if (lastEl?.type === "response") {
 						// El exists
 						newChain = [
 							...chain.slice(0, -1),
-							{ ...lastEl, content: lastEl.content + content.reasoning_content, startTime: lastEl.startTime }
+							{ ...lastEl, content: lastEl.content + reasoningDelta, startTime: lastEl.startTime }
 						]
 					} else {
 						// creating new Response El
-						newChain = [...chain, { type: "response", content: content.reasoning_content, startTime: Date.now() }]
+						newChain = [...chain, { type: "response", content: reasoningDelta, startTime: Date.now() }]
 					}
 					updated[updated.length - 1] = { ...lastMsg, reason_chain: newChain }
 
@@ -219,7 +240,9 @@ export default function Chat({ expanded, setExpanded, chat_id, setChatID }) {
 			else if (content?.tool_calls != null && content.tool_calls[0]?.function?.name) {
 				// Received Tool call
 				updateHistory(prev => {
-					if (prev[prev.length - 1].reason_chain[prev[prev.length - 1].reason_chain.length - 1].type != content.tool_calls[0].function.name) {
+					const lastEntry = prev[prev.length - 1]
+					const chain = lastEntry?.reason_chain ?? []
+					if (chain[chain.length - 1]?.type != content.tool_calls[0].function.name) {
 						const updated = [...prev]
 						console.log("creating new reasoning element")
 						const element = {
@@ -238,60 +261,88 @@ export default function Chat({ expanded, setExpanded, chat_id, setChatID }) {
 		}
 
 		console.log(chat_id)
-		const response = await fetch(`/api/chat/get_stream`, {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({ chat_id: activeChatID.toString() }),
-			credentials: "include"
-		})
-
-		// Check if response okay 
-		if (!response.ok) {
-			setFailed(true)
-
-			// Nuke AI's resposne
-			updateHistory(h => {
-				const old_his = [...h]
-				old_his.pop()
-				return old_his
+		let reader = null
+		try {
+			const response = await fetch(`/api/chat/get_stream`, {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ chat_id: activeChatID.toString() }),
+				credentials: "include",
+				signal: controller.signal,
 			})
 
+			// Check if response okay - must return, otherwise getReader()
+			// runs on an error/JSON body and the UI gets stuck.
+			if (!response.ok) {
+				setFailed(true)
 
-			setActive(false)
+				// Nuke AI's resposne
+				updateHistory(h => {
+					const old_his = [...h]
+					old_his.pop()
+					return old_his
+				})
 
-		}
+
+				setActive(false)
+				return
+			}
+			if (!response.body) {
+				throw new Error("empty response body")
+			}
 
 
-		const reader = response.body.getReader()
-		const decoder = new TextDecoder();
-		let buffer = '';
-		while (true) {
-			const { done, value } = await reader.read();
-			if (done) break;
-
-			buffer += decoder.decode(value, { stream: true })
-			const lines = buffer.split('\n')
-			buffer = lines.pop();
-
-			for (const line of lines) {
-				const trimmed = line.trim();
-				if (!trimmed) continue;
+			reader = response.body.getReader()
+			const decoder = new TextDecoder();
+			let buffer = '';
+			while (true) {
+				let read
 				try {
-					onObject(JSON.parse(trimmed))
+					read = await reader.read();
+				} catch (readErr) {
+					if (controller.signal.aborted) return
+					throw readErr
 				}
-				catch (err) {
-					console.error("bad JSON line:", trimmed, err)
+				const { done, value } = read
+				if (done) break;
+				// Ignore stale streams aborted by a newer generate() call.
+				if (controller.signal.aborted) {
+					try { await reader.cancel() } catch { /* noop */ }
+					return
+				}
+
+				buffer += decoder.decode(value, { stream: true })
+				const lines = buffer.split('\n')
+				buffer = lines.pop();
+
+				for (const line of lines) {
+					const trimmed = line.trim();
+					if (!trimmed) continue;
+					try {
+						onObject(JSON.parse(trimmed))
+					}
+					catch (err) {
+						console.error("bad JSON line:", trimmed, err)
+					}
 				}
 			}
-		}
 
-		if (buffer.trim()) {
-			try {
-				onObject(JSON.parse(buffer.trim()))
-			} catch (err) {
-				console.error('Bad final JSON line:', buffer, err)
+			if (buffer.trim()) {
+				try {
+					onObject(JSON.parse(buffer.trim()))
+				} catch (err) {
+					console.error('Bad final JSON line:', buffer, err)
+				}
+
 			}
-
+		} catch (err) {
+			if (controller.signal.aborted) return
+			console.error("get_stream failed:", err)
+			setFailed(true)
+			setActive(false)
+		} finally {
+			if (streamAbort.current === controller) streamAbort.current = null
+			try { reader?.releaseLock() } catch { /* noop */ }
 		}
 	}
 
@@ -408,6 +459,8 @@ export default function Chat({ expanded, setExpanded, chat_id, setChatID }) {
 	}
 	function interrupt() {
 		console.log('interruptting')
+		try { streamAbort.current?.abort() } catch { /* noop */ }
+		streamAbort.current = null
 		setActive(false)
 		const historyClone = [...history]
 		historyClone.pop()
@@ -415,6 +468,11 @@ export default function Chat({ expanded, setExpanded, chat_id, setChatID }) {
 		updateHistory(historyClone)
 
 	}
+
+	// Abort in-flight stream on unmount so the reader never updates dead state.
+	useEffect(() => {
+		return () => { try { streamAbort.current?.abort() } catch { /* noop */ } }
+	}, [])
 
 	return (
 		<div className="w-full h-dvh flex-col flex  pb-0 z-100 items-center overflow-hidden">
@@ -432,7 +490,7 @@ export default function Chat({ expanded, setExpanded, chat_id, setChatID }) {
 			</div>
 				<TextThing expanded={expanded} active={active} sendMessage={sendMessage} interrupt={interrupt} model={model} setModel={setModel} models={models} />
 			<p className="text-[11px] opacity-50 pb-2 -mt-2 text-center text-text select-none">
-				AI can make mistakes — use at your own risk. <span className="underline cursor-pointer" onClick={() => setShowTerms(true)}>Terms</span>
+				AI can make mistakes - use at your own risk. <span className="underline cursor-pointer" onClick={() => setShowTerms(true)}>Terms</span>
 			</p>
 			{showTerms && <Terms onClose={() => setShowTerms(false)} />}
 		</div>

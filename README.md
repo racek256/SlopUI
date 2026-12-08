@@ -5,8 +5,8 @@
 <p align="center">Self-hostable, open-source AI assistant.</p>
 
 <p align="center">
-  <img src="docs/hero-light.png#gh-light-mode-only" alt="SlopUI — Ask anything" width="800" />
-  <img src="docs/hero-dark.png#gh-dark-mode-only" alt="SlopUI — Ask anything" width="800" />
+  <img src="docs/hero-light.png#gh-light-mode-only" alt="SlopUI - Ask anything" width="800" />
+  <img src="docs/hero-dark.png#gh-dark-mode-only" alt="SlopUI - Ask anything" width="800" />
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@
 </p>
 
 > [!NOTE]
-> **SlopUI is under active development.** Expect breaking changes, rough edges, and occasional breakage — contributions, bug reports, and ideas are very welcome. Issues and pull requests are open.
+> **SlopUI is under active development.** Expect breaking changes, rough edges, and occasional breakage - contributions, bug reports, and ideas are very welcome. Issues and pull requests are open.
 
 ## Try it out
 
@@ -82,5 +82,5 @@ Created for Stardance Hackclub
 
 ## Legal
 
-Use at your own risk — AI output can be wrong and is not professional advice. See [TERMS.md](TERMS.md).
+Use at your own risk - AI output can be wrong and is not professional advice. See [TERMS.md](TERMS.md).
 

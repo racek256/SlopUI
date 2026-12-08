@@ -1,3 +1,5 @@
+import ProfileIcon from '../Assets/profile.svg?react'
+import Settings from '../Assets/settings.svg?react'
 export default function Terms({ onClose }) {
 
 	return (
@@ -8,12 +10,28 @@ export default function Terms({ onClose }) {
 					<h2 className="text-xl font-semibold">Profile configuration</h2>
 					<button onClick={onClose} className="px-3 py-1 rounded-md bg-button hover:bg-hover cursor-pointer">Close</button>
 				</div>
-				<div className="overflow-y-auto px-5 py-4 text-sm leading-relaxed space-y-3">
-				<h1 className="text-2xl font-bold">Slopping sooon</h1>
-				<div className="h-90"/>
+				<div className="overflow-y-auto  text-sm leading-relaxed flex ">
+					<section className="flex flex-col  w-48 h-90">
+						<div className="hover:bg-background/50 transition-all user-select-none cursor-pointer text-xl px-4 w-full p-2 flex items-center rounded-md m-1">
+							<ProfileIcon className />
+							<p className='text-xl px-2'>Profile</p>
+						</div>
+						<div className="hover:bg-background/50 transition-all user-select-none cursor-pointer text-xl px-4 w-full p-2 flex items-center rounded-md m-1">
+							<Settings className />
+							<p className='text-xl px-2'>ussage</p>
+						</div>
+						<div className="hover:bg-background/50 transition-all user-select-none cursor-pointer text-xl px-4 w-full p-2 flex items-center rounded-md m-1">
+							<Settings className />
+							<p className='text-xl px-2'>MCPs</p>
+						</div>
+					</section>
+					<section className='p-2 h-90 w-full '>
+
+
+					</section>
+
 				</div>
-				<div className="px-5 py-3 border-t border-accent/30 flex justify-end">
-				</div>
+
 			</div>
 		</div>
 	);

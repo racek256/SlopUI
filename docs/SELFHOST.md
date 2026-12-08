@@ -7,7 +7,7 @@ Run the whole thing yourself: frontend, backend, database, and optionally your o
 - Python 3.14+, Node.js 20+, and an API key for any [LiteLLM](https://github.com/BerriAI/litellm)-supported provider
 - Docker, only if you want your own SearXNG search
 
-No database server — SlopUI uses a local SQLite file.
+No database server - SlopUI uses a local SQLite file.
 
 ## Quick start
 
@@ -86,8 +86,8 @@ reranker:
   chunks_limit: 35
 ```
 
-- **Embedding** — any OpenAI-compatible `/embeddings` endpoint
-- **Reranker** — any Cohere-compatible `/rerank` endpoint
+- **Embedding** - any OpenAI-compatible `/embeddings` endpoint
+- **Reranker** - any Cohere-compatible `/rerank` endpoint
 
 Put the values in `.env`:
 
@@ -101,7 +101,7 @@ RERANKER_API_KEY=...
 ```yaml
 # backend/config.yaml
 app:
-  demo_mode: "true"     # quoted — compared as a string
+  demo_mode: "true"     # quoted - compared as a string
 
 MCPS:
   - name: my-tools
@@ -115,7 +115,7 @@ Restart the backend after editing `config.yaml`.
 
 | Symptom | Cause |
 |---|---|
-| `FileNotFoundError: init.sql` | started from the wrong directory — `cd backend` |
+| `FileNotFoundError: init.sql` | started from the wrong directory - `cd backend` |
 | `ModuleNotFoundError: yaml` | `pip install pyyaml` |
 | Web search returns nothing | `SEARCH_PROVIDER=local` and SearXNG up on port 8888 |
 | `KeyError` about an API key | the variable named in `api_key_env` is empty in `.env` |

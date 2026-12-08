@@ -245,7 +245,7 @@ def embeddings(query, results, starttime):
     chunks_limit = (get_settings().get("reranker", {}) or {}).get("chunks_limit", 35)
     idx, _ = top_k_similar(query_vec, results_vec, chunks_limit)
 
-    # embedding narrowed all chunks down to the chunks_limit most similar —
+    # embedding narrowed all chunks down to the chunks_limit most similar -
     # reranker only judges those
     rerank_docs = [content[i] for i in idx]
 

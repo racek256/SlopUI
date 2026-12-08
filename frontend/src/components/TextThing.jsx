@@ -85,7 +85,7 @@ export default function TextThing({ sendMessage, active, interrupt, expanded, mo
 	useLayoutEffect(measureText, [value, larger])
 
 	// Wrapped line count also changes when the box gets narrower (window resize, sidebar,
-	// the expand flip) — a width change, not a value change.
+	// the expand flip) - a width change, not a value change.
 	useEffect(() => {
 		const el = textRef.current
 		if (!el) return
@@ -164,7 +164,7 @@ export default function TextThing({ sendMessage, active, interrupt, expanded, mo
 							))}
 						</div>
 
-						{/* Same children in both modes — only their classes change, so the DOM node
+						{/* Same children in both modes - only their classes change, so the DOM node
 						    (and therefore the typed text) survives the flip. */}
 						<div className="flex flex-wrap items-end">
 							<div className="flex-none flex">

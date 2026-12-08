@@ -5,7 +5,7 @@
 project-includes = ["**/*.py*", "**/*.ipynb"]
 
 # Resolve imports relative to this directory (backend/). Do not let Pyrefly
-# guess — use exactly this search path.
+# guess - use exactly this search path.
 search-path = ["."]
 disable-search-path-heuristics = true
 

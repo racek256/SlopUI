@@ -18,7 +18,7 @@ export default function Terms({ onClose }) {
 						</div>
 						<div className="hover:bg-background/50 transition-all user-select-none cursor-pointer text-xl px-4 w-full p-2 flex items-center rounded-md m-1">
 							<Settings className />
-							<p className='text-xl px-2'>ussage</p>
+							<p className='text-xl px-2'>Usage</p>
 						</div>
 						<div className="hover:bg-background/50 transition-all user-select-none cursor-pointer text-xl px-4 w-full p-2 flex items-center rounded-md m-1">
 							<Settings className />

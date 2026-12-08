@@ -32,7 +32,12 @@ function App() {
 
 
 	useEffect(() => {
+		console.log("Adding conv url")
+		if (chat_id) {
+			history.pushState({ page: "home" }, "", `/?conv_id=${chat_id}`);
+		}
 		loadChats()
+
 	}, [chat_id])
 
 
@@ -59,12 +64,19 @@ function App() {
 					console.log("username data:")
 					console.log(data)
 					setUsername(data.username)
+					// We are chill lets load conv
+					const url = new URL(window.location.href)
+					if (url.searchParams.get("conv_id")) {
+						setChatId(url.searchParams.get("conv_id"))
+					}
+
 				}
 			}
 			catch {
 				toggleLoginWindow(true)
 			}
 		}
+
 		if (!token) {
 			requestAuth()
 
@@ -94,8 +106,8 @@ function App() {
 
 	return (
 		<div className='flex h-dvh sm:p-0 dark:bg-background overflow-hidden'>
-			{showProfile && <ProfileSettings onClose={()=>{setShowProfile(false)}}/>}
-			<Sidebar username={username} search={() => { setSearch(true) }} chats={chats} loadChat={(i) => setChatId(i)} newChat={() => { setChatId(null) }} loadChats={loadChats} toggleProfile={()=>{setShowProfile(!showProfile)}}/>
+			{showProfile && <ProfileSettings onClose={() => { setShowProfile(false) }} />}
+			<Sidebar username={username} search={() => { setSearch(true) }} chats={chats} loadChat={(i) => setChatId(i)} newChat={() => { setChatId(null) }} loadChats={loadChats} toggleProfile={() => { setShowProfile(!showProfile) }} />
 			<section className='flex relative justify-center  w-full min-w-0'>
 				{loginWindow && <Login finishLogin={() => { location.reload() }} />}
 				<Background expanded={expanded} />
